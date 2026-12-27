@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fischer Connect — Design Drift Report</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #e2e6ec;
+    --text: #1b2432;
+    --text-muted: #5b6472;
+    --text-faint: #8892a0;
+    --brand-red: #c8102e;
+    --brand-dark: #14181f;
+    --high: #d5323b;
+    --high-bg: #fdecec;
+    --high-border: #f3b7bb;
+    --medium: #b7791f;
+    --medium-bg: #fff6e5;
+    --medium-border: #f0d9a3;
+    --low: #2f6fed;
+    --low-bg: #eaf1ff;
+    --low-border: #bdd3fb;
+    --pass: #1a8a5f;
+    --pass-bg: #e7f7f0;
+    --pass-border: #a9e2c8;
+    --shadow: 0 1px 2px rgba(20, 24, 31, 0.04), 0 1px 12px rgba(20, 24, 31, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px 80px;
+  }
+
+  /* Header */
+  header.report-header {
+    background: linear-gradient(135deg, var(--brand-dark) 0%, #1f2530 60%, var(--brand-red) 160%);
+    color: #fff;
+    padding: 40px 28px 34px;
+    margin-bottom: 32px;
+  }
+  header.report-header .inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .brand-block .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 12px;
+    color: #f2b9c2;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .brand-block h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-block .sub {
+    margin-top: 4px;
+    font-size: 15px;
+    color: #cfd4dc;
+  }
+  .meta-block {
+    text-align: right;
+    font-size: 13px;
+    color: #cfd4dc;
+  }
+  .meta-block .generated {
+    font-size: 12px;
+    color: #a7adb8;
+    margin-top: 2px;
+  }
+  .match-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .match-badge .num { font-size: 20px; font-weight: 700; color: #fff; }
+  .match-badge .label { font-size: 12px; color: #cfd4dc; }
+
+  /* Section */
+  section { margin-bottom: 44px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* KPI cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-card .kpi-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .kpi-card .kpi-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .kpi-card.match .kpi-value { color: var(--pass); }
+  .kpi-card.components .kpi-value { color: var(--text); }
+  .kpi-card.mismatches .kpi-value { color: var(--brand-red); }
+  .kpi-card.high .kpi-value { color: var(--high); }
+  .kpi-card.medium .kpi-value { color: var(--medium); }
+  .kpi-card.low .kpi-value { color: var(--low); }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Table */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-faint);
+    background: #fafbfc;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+  }
+  tbody td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbfd; }
+  .comp-name { font-weight: 600; color: var(--text); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .pill.status-pass { color: var(--pass); background: var(--pass-bg); border: 1px solid var(--pass-border); }
+  .pill.status-drift { color: var(--medium); background: var(--medium-bg); border: 1px solid var(--medium-border); }
+  .pill.status-unmatched { color: var(--high); background: var(--high-bg); border: 1px solid var(--high-border); }
+
+  .sev-pill { }
+  .sev-pill.HIGH { color: var(--high); background: var(--high-bg); border: 1px solid var(--high-border); }
+  .sev-pill.MEDIUM { color: var(--medium); background: var(--medium-bg); border: 1px solid var(--medium-border); }
+  .sev-pill.LOW { color: var(--low); background: var(--low-bg); border: 1px solid var(--low-border); }
+  .sev-pill.NONE { color: var(--pass); background: var(--pass-bg); border: 1px solid var(--pass-border); }
+
+  /* Live preview */
+  .preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .preview-card img {
+    width: 100%;
+    display: block;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .preview-caption {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  /* Findings */
+  .sev-group { margin-bottom: 28px; }
+  .sev-group-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sev-group-header .sev-tag {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+  .sev-group-header .sev-count {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .sev-tag.HIGH { color: #fff; background: var(--high); }
+  .sev-tag.MEDIUM { color: #fff; background: var(--medium); }
+  .sev-tag.LOW { color: #fff; background: var(--low); }
+
+  .finding-list {
+    display: grid;
+    gap: 12px;
+  }
+  .finding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .finding-card.HIGH { border-left-color: var(--high); }
+  .finding-card.MEDIUM { border-left-color: var(--medium); }
+  .finding-card.LOW { border-left-color: var(--low); }
+
+  .finding-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .finding-top .fc-title { font-size: 15px; font-weight: 700; }
+  .finding-top .fc-prop { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .value-compare {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: stretch;
+    margin: 12px 0;
+  }
+  .value-box {
+    background: #fafbfc;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .value-box .vb-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--text-faint);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .value-box .vb-value {
+    font-size: 13px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .value-arrow {
+    align-self: center;
+    color: var(--text-faint);
+    font-size: 18px;
+  }
+
+  .fc-row {
+    font-size: 13.5px;
+    margin-top: 8px;
+    color: var(--text);
+  }
+  .fc-row .fc-key {
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 6px;
+  }
+  .fc-fix {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--low-bg);
+    border: 1px solid var(--low-border);
+    border-radius: 6px;
+    font-size: 13.5px;
+    color: #1b3a7a;
+  }
+  .fc-fix .fc-key { color: #1b3a7a; }
+
+  @media (max-width: 640px) {
+    .value-compare { grid-template-columns: 1fr; }
+    .value-arrow { display: none; }
+  }
+
+  /* Recommendations */
+  .rec-table td, .rec-table th { font-size: 13.5px; }
+  .rec-table .rec-fix { color: var(--text); }
+
+  footer.report-footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-faint);
+    padding: 24px 0 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="report-header">
+  <div class="inner">
+    <div class="brand-block">
+      <div class="eyebrow">UX Design QA</div>
+      <h1>Fischer Connect</h1>
+      <div class="sub">Design Drift Report</div>
+    </div>
+    <div class="meta-block">
+      <div class="match-badge">
+        <span class="num" id="hdr-match">82%</span>
+        <span class="label">Overall Match</span>
+      </div>
+      <div class="generated" id="hdr-generated"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SUMMARY -->
+  <section id="summary">
+    <div class="section-title">Overall Summary</div>
+    <div class="kpi-grid">
+      <div class="kpi-card match">
+        <div class="kpi-value">82%</div>
+        <div class="kpi-label">Design Match</div>
+      </div>
+      <div class="kpi-card components">
+        <div class="kpi-value">43</div>
+        <div class="kpi-label">Components Compared</div>
+      </div>
+      <div class="kpi-card mismatches">
+        <div class="kpi-value">15</div>
+        <div class="kpi-label">Total Mismatches</div>
+      </div>
+      <div class="kpi-card high">
+        <div class="kpi-value">3</div>
+        <div class="kpi-label">High Severity</div>
+      </div>
+      <div class="kpi-card medium">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Medium Severity</div>
+      </div>
+      <div class="kpi-card low">
+        <div class="kpi-value">6</div>
+        <div class="kpi-label">Low Severity</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENT STATUS -->
+  <section id="component-status">
+    <div class="section-title">Component Status</div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Status</th>
+            <th>Issues</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+        <tbody id="component-status-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LIVE UI PREVIEW -->
+  <section id="live-preview">
+    <div class="section-title">Live UI Preview</div>
+    <div class="preview-card">
+      <img src="live-ui.png" alt="Live implementation screenshot of Fischer Connect UI">
+      <div class="preview-caption">Actual browser-rendered implementation, captured as <code>live-ui.png</code>.</div>
+    </div>
+  </section>
+
+  <!-- DETAILED FINDINGS -->
+  <section id="findings">
+    <div class="section-title">Detailed Findings</div>
+    <div id="findings-container"></div>
+  </section>
+
+  <!-- RECOMMENDATIONS -->
+  <section id="recommendations">
+    <div class="section-title">Recommendations</div>
+    <div class="table-card">
+      <table class="rec-table">
+        <thead>
+          <tr>
+            <th style="width:20%">Component</th>
+            <th style="width:12%">Severity</th>
+            <th>Recommended Fix</th>
+          </tr>
+        </thead>
+        <tbody id="recommendations-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  Fischer Connect — Design Drift Report &middot; Generated by Design Drift Analysis
+</footer>
+
+<script>
+  const data = {
+    "summary": {
+      "matchPercentage": 82,
+      "componentsCompared": 43,
+      "mismatches": 15,
+      "high": 3,
+      "medium": 6,
+      "low": 6
+    },
+    "findings": [
+      {
+        "component": "Header Logo",
+        "property": "Component type / size",
+        "figmaValue": "Single logo image asset, 184x32px",
+        "liveValue": "Two stacked text spans (\"FISCHER\" red / \"CONNECT\" white), STIX Two Text 20px/600, 98x48px (topbar__brand)",
+        "difference": "Live implementation uses a text-based brand lockup instead of the designed logo image; bounding box is smaller and taller (98x48 vs 184x32) than the Figma asset.",
+        "severity": "HIGH",
+        "recommendation": "Replace the text-based brand lockup with the exported logo image asset from Figma, matching the 184x32px dimensions."
+      },
+      {
+        "component": "Side Navigation",
+        "property": "Height / vertical extent",
+        "figmaValue": "108x1662px (spans full page height from y=60 to y=1722, down to the footer)",
+        "liveValue": "108x840px (sidebar stops well short of page bottom)",
+        "difference": "Live sidebar is 822px shorter than designed and does not extend the white nav rail down to the footer, leaving the lower page background exposed beside the content.",
+        "severity": "HIGH",
+        "recommendation": "Extend the sidebar container (e.g. min-height: 100% or sticky full-height layout) so the white nav rail runs the full length of the main content area, matching Figma."
+      },
+      {
+        "component": "Partner Logo Bar (Footer)",
+        "property": "Width / position",
+        "figmaValue": "Full-bleed bar, x=0, width=1440px, height=200px (spans entire viewport including under the sidebar)",
+        "liveValue": "Constrained bar, x=108, width=1332px, height=128px (sits only within the main content column, not under the sidebar)",
+        "difference": "Footer dark background does not span the full page width as designed; it is offset by the sidebar width and is 72px shorter.",
+        "severity": "HIGH",
+        "recommendation": "Make the footer a full-bleed section outside the sidebar/content grid so its dark background spans the full 1440px width, and increase height to 200px per Figma."
+      },
+      {
+        "component": "Header Icon Group (AI / Mail)",
+        "property": "Gap",
+        "figmaValue": "36px",
+        "liveValue": "24px",
+        "difference": "Action icons (alert, AI, mail, profile) sit 12px closer together than specified, shifting their positions left of the Figma layout.",
+        "severity": "MEDIUM",
+        "recommendation": "Update the topbar__actions gap from 24px to 36px."
+      },
+      {
+        "component": "KPI Stat Card (Sales/Revenue/Margin)",
+        "property": "Height",
+        "figmaValue": "72px",
+        "liveValue": "110px",
+        "difference": "Live stat cards are ~53% taller than the compact 72px card specified in Figma.",
+        "severity": "MEDIUM",
+        "recommendation": "Reduce stat-card height/internal padding to match the 72px compact card spec, or confirm the taller layout is an intentional redesign."
+      },
+      {
+        "component": "Fischer Feed Panel",
+        "property": "Width",
+        "figmaValue": "766px",
+        "liveValue": "882px",
+        "difference": "Live feed panel is 116px (~15%) wider than designed, which cascades into wider tab rows and cards inside it.",
+        "severity": "MEDIUM",
+        "recommendation": "Constrain the feed panel width to 766px by adjusting the content-grid column ratio between the feed and right column."
+      },
+      {
+        "component": "Featured Post Card / Feed Post Card",
+        "property": "Reaction like-count (text/data)",
+        "figmaValue": "\"127\" (featured post), \"64\" (feed post cards)",
+        "liveValue": "\"0\" for all like counts (comment counts correctly show 24 and 12)",
+        "difference": "Like reaction counts render as 0 across the feed instead of the seeded design values, while comment counts match correctly.",
+        "severity": "MEDIUM",
+        "recommendation": "Verify the like-count data binding — it appears to default to 0 instead of pulling the mock/seeded reaction values used for comment counts."
+      },
+      {
+        "component": "Milestone Profile Card",
+        "property": "Component count",
+        "figmaValue": "5 profile cards in the People & Milestones row",
+        "liveValue": "4 people-card elements rendered",
+        "difference": "One profile card present in the Figma design is missing from the live implementation.",
+        "severity": "MEDIUM",
+        "recommendation": "Add the missing 5th profile card, or confirm the reduction to 4 entries is an intentional content change."
+      },
+      {
+        "component": "Quick Links Edit Icon",
+        "property": "Component presence",
+        "figmaValue": "bx:edit-alt icon button present near the quick-links row",
+        "liveValue": "No corresponding element found in the live UI",
+        "difference": "The edit/manage-shortcuts icon control shown in Figma has no counterpart in the live implementation.",
+        "severity": "MEDIUM",
+        "recommendation": "Add the edit/manage shortcuts icon control near the quick-links row, or confirm it was intentionally omitted."
+      },
+      {
+        "component": "KPI Stat Card (Sales/Revenue/Margin)",
+        "property": "Width",
+        "figmaValue": "383-387px",
+        "liveValue": "400px (fixed for all three cards)",
+        "difference": "Live cards are a fixed 400px wide, roughly 13-17px wider than the Figma spec per card.",
+        "severity": "LOW",
+        "recommendation": "Adjust stat-card width to ~383-387px to match spec, or confirm the fixed 400px width is intentional."
+      },
+      {
+        "component": "Spotlight List Item",
+        "property": "Component count",
+        "figmaValue": "4 item containers (includes a duplicated \"Innovation Award / Lisa Chen / Product\" entry)",
+        "liveValue": "3 unique spotlight items rendered",
+        "difference": "Figma's 4th spotlight item duplicates the 3rd; live renders only the 3 unique items.",
+        "severity": "LOW",
+        "recommendation": "Confirm whether the duplicate 4th entry in Figma was a design error; if so, live's 3 unique items are already correct and no change is needed."
+      },
+      {
+        "component": "App Shortcuts Row",
+        "property": "Width / Height",
+        "figmaValue": "996x118px",
+        "liveValue": "1053x133px (quick-links)",
+        "difference": "Live quick-links row is 57px wider and 15px taller than the Figma spec.",
+        "severity": "LOW",
+        "recommendation": "Tighten the quick-links row width/height and item spacing to match the Figma spec."
+      },
+      {
+        "component": "Job Posting Row",
+        "property": "Height",
+        "figmaValue": "80px",
+        "liveValue": "86px",
+        "difference": "Live job-item cards are 6px taller than designed.",
+        "severity": "LOW",
+        "recommendation": "Adjust job-item vertical padding slightly to match the 80px height."
+      },
+      {
+        "component": "Search / Assistant Bar",
+        "property": "Height",
+        "figmaValue": "48px",
+        "liveValue": "54px",
+        "difference": "Live search bar is 6px taller than designed.",
+        "severity": "LOW",
+        "recommendation": "Reduce search-bar height by 6px (or internal padding) to match the 48px spec."
+      },
+      {
+        "component": "Milestone Profile Card",
+        "property": "Height",
+        "figmaValue": "237px",
+        "liveValue": "220px",
+        "difference": "Live people-card is 17px shorter than designed.",
+        "severity": "LOW",
+        "recommendation": "Increase people-card height slightly (padding/gap) to match the 237px spec."
+      }
+    ]
+  };
+
+  document.getElementById('hdr-generated').textContent =
+    'Generated ' + new Date().toLocaleString(undefined, {
+      year: 'numeric', month: 'long', day: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+  const sevRank = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+
+  // ---- Component Status table (grouped by component) ----
+  const byComponent = {};
+  data.findings.forEach(f => {
+    if (!byComponent[f.component]) byComponent[f.component] = [];
+    byComponent[f.component].push(f);
+  });
+
+  const statusBody = document.getElementById('component-status-body');
+  Object.keys(byComponent).forEach(name => {
+    const issues = byComponent[name];
+    const worst = issues.reduce((a, b) => sevRank[b.severity] < sevRank[a.severity] ? b : a);
+    const isUnmatched = issues.some(f =>
+      /no corresponding element|missing/i.test(f.difference) || /No corresponding/i.test(f.liveValue)
+    );
+    let statusClass, statusLabel;
+    if (isUnmatched) { statusClass = 'status-unmatched'; statusLabel = 'UNMATCHED'; }
+    else { statusClass = 'status-drift'; statusLabel = 'DRIFT DETECTED'; }
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="comp-name">${escapeHtml(name)}</td>
+      <td><span class="pill ${statusClass}">${statusLabel}</span></td>
+      <td>${issues.length} issue${issues.length > 1 ? 's' : ''}</td>
+      <td><span class="pill sev-pill ${worst.severity}">${worst.severity}</span></td>
+    `;
+    statusBody.appendChild(tr);
+  });
+
+  // ---- Detailed Findings grouped by severity ----
+  const container = document.getElementById('findings-container');
+  ['HIGH', 'MEDIUM', 'LOW'].forEach(sev => {
+    const items = data.findings.filter(f => f.severity === sev);
+    if (!items.length) return;
+
+    const group = document.createElement('div');
+    group.className = 'sev-group';
+    group.innerHTML = `
+      <div class="sev-group-header">
+        <span class="sev-tag ${sev}">${sev}</span>
+        <span class="sev-count">${items.length} finding${items.length > 1 ? 's' : ''}</span>
+      </div>
+      <div class="finding-list"></div>
+    `;
+    const list = group.querySelector('.finding-list');
+
+    items.forEach(f => {
+      const card = document.createElement('div');
+      card.className = `finding-card ${f.severity}`;
+      card.innerHTML = `
+        <div class="finding-top">
+          <div>
+            <div class="fc-title">${escapeHtml(f.component)}</div>
+            <div class="fc-prop">${escapeHtml(f.property || 'N/A')}</div>
+          </div>
+          <span class="pill sev-pill ${f.severity}">${f.severity}</span>
+        </div>
+        <div class="value-compare">
+          <div class="value-box">
+            <div class="vb-label">Figma</div>
+            <div class="vb-value">${escapeHtml(f.figmaValue || 'N/A')}</div>
+          </div>
+          <div class="value-arrow">&rarr;</div>
+          <div class="value-box">
+            <div class="vb-label">Live</div>
+            <div class="vb-value">${escapeHtml(f.liveValue || 'N/A')}</div>
+          </div>
+        </div>
+        <div class="fc-row"><span class="fc-key">Difference:</span>${escapeHtml(f.difference || 'N/A')}</div>
+        <div class="fc-fix"><span class="fc-key">Recommended Fix:</span>${escapeHtml(f.recommendation || 'N/A')}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    container.appendChild(group);
+  });
+
+  // ---- Recommendations table ----
+  const recBody = document.getElementById('recommendations-body');
+  data.findings
+    .slice()
+    .sort((a, b) => sevRank[a.severity] - sevRank[b.severity])
+    .forEach(f => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="comp-name">${escapeHtml(f.component)}</td>
+        <td><span class="pill sev-pill ${f.severity}">${f.severity}</span></td>
+        <td class="rec-fix">${escapeHtml(f.recommendation || 'N/A')}</td>
+      `;
+      recBody.appendChild(tr);
+    });
+
+  function escapeHtml(str) {
+    if (str === undefined || str === null || str === '') return 'N/A';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+
+</body>
+</html>

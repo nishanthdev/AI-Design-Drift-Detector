@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fischer Connect — Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+    <header class="topbar">
+      <label class="menu-toggle" for="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+      <div class="topbar__brand">
+        <span class="topbar__brand-fischer">Fischer</span>
+        <span class="topbar__brand-connect">Connect</span>
+      </div>
+      <div class="topbar__actions">
+        <button class="alert-trigger" type="button" aria-label="Notifications" 
+         id="alert-trigger">
+          <img src="images/alerts.png" alt="">
+          <span class="badge">4</span>
+        </button>
+        <img class="topbar__icon" src="images/gpt.png" alt="OpenAI">
+        <img class="topbar__icon" src="images/mail.png" alt="Mail">
+        <img class="topbar__avatar" src="images/profile.png" alt="Profile">
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/dashboard.png" alt="">
+          </span>
+          <span class="sidebar__label">Applications</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/training.png" alt="">
+          </span>
+          <span class="sidebar__label">Culture &amp; Training</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/trend.png" alt="">
+          </span>
+          <span class="sidebar__label">Business Metrics</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/documents.png" alt="">
+          </span>
+          <span class="sidebar__label">Company Docs</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/policy.png" alt="">
+          </span>
+          <span class="sidebar__label">Policies and<br>Procedures</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/resources.png" alt="">
+          </span>
+          <span class="sidebar__label">Resources</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/support.png" alt="">
+          </span>
+          <span class="sidebar__label">Support</span>
+        </a>
+        <a href="#" class="sidebar__item">
+          <span class="sidebar__icon-wrap">
+            <img src="images/careers.png" alt="">
+          </span>
+          <span class="sidebar__label">Careers</span>
+        </a>
+      </nav>
+    </aside>
+
+    <label class="sidebar-overlay" for="nav-toggle" aria-hidden="true"></label>
+
+    <main class="main">
+
+      <section class="hero">
+        <h1 class="hero__title">Welcome Greg!</h1>
+
+        <div class="search-bar">
+          <button class="search-bar__ask" type="button">
+            <img src="images/chatbot.png" alt="">
+  
+          </button>
+          <p class="search-bar__placeholder">Ask About Anything</p>
+          <button class="search-bar__submit" type="button" aria-label="Open Blueprint chat" id="blueprint-trigger">
+            <img src="images/send.png" alt="">
+          </button>
+        </div>
+
+        <div class="quick-links">
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/concur.png" alt=""></span>
+            <span class="quick-link__name">Concur</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/emerging.png" alt=""></span>
+            <span class="quick-link__name">Emerging Leaders<br>group</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/paylocity.png" alt=""></span>
+            <span class="quick-link__name">Paylocity</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/wex.png" alt=""></span>
+            <span class="quick-link__name">Wex</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/WIT.png" alt=""></span>
+            <span class="quick-link__name">WIT</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/hubspot.png" alt=""></span>
+            <span class="quick-link__name">Hubspot</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/oracle.png" alt=""></span>
+            <span class="quick-link__name">Oracle<br>Fusion</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/salescrm.png" alt=""></span>
+            <span class="quick-link__name">Sales CRM</span>
+          </a>
+          <a href="#" class="quick-link">
+            <span class="quick-link__icon"><img src="images/lms.png" alt=""></span>
+            <span class="quick-link__name">Talent LMS</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Business metrics">
+        <article class="stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__icon"><img src="images/Sales.png" alt=""></span>
+            <div class="stat-card__title-group">
+              <h3 class="stat-card__title">Sales + Locked ACLS</h3>
+              <p class="stat-card__budget">Budgeted: <strong>1900</strong></p>
+            </div>
+          </div>
+          <div class="stat-card__values">
+            <span class="stat-card__value"><em>Sold</em> 1602</span>
+            <span class="stat-card__value"><em>Goal</em> 2066</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__icon"><img src="images/Revenue.png" alt=""></span>
+            <div class="stat-card__title-group">
+              <h3 class="stat-card__title">Revenue</h3>
+              <p class="stat-card__budget">Budgeted: <strong>$967M</strong></p>
+            </div>
+          </div>
+          <div class="stat-card__values">
+            <span class="stat-card__value"><em>Sold</em> $780M</span>
+            <span class="stat-card__value"><em>Goal</em> $1.00B</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-card__header">
+            <span class="stat-card__icon"><img src="images/Margin.png" alt=""></span>
+            <div class="stat-card__title-group">
+              <h3 class="stat-card__title">Margin</h3>
+              <p class="stat-card__budget">Budgeted: <strong>$255M</strong></p>
+            </div>
+          </div>
+          <div class="stat-card__values">
+            <span class="stat-card__value"><em>Sold</em> $197M</span>
+            <span class="stat-card__value"><em>Goal</em> $267M</span>
+          </div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="card feed">
+          <h2 class="card__title">Fischer Feed</h2>
+          <div class="tabs">
+            <button class="tab tab--active" type="button">All</button>
+            <button class="tab" type="button">Company News</button>
+            <button class="tab" type="button">Fischer Homes</button>
+            <button class="tab" type="button">Connect &amp; Engage</button>
+            <button class="tab" type="button">AI Spotlight</button>
+          </div>
+
+          <article class="feed-featured">
+            <img class="feed-featured__image" src="images/feed1.png" alt="Fischer Homes office building">
+            <div class="feed-featured__body">
+              <h3 class="feed-featured__title">Fischer Homes Recognized as Top Workplace 2026</h3>
+              <p class="feed-featured__text">We're proud to announce that Fischer Homes has been recognized as one of Cincinnati's top workplaces for the fifth consecutive year.</p>
+              <div class="reactions">
+                <button onclick="toggleLike(this)" class="reaction" type="button">
+                    <img src="images/Like.png" alt="">
+                  <span>0</span>
+                  </button>
+                <button class="reaction" type="button">
+                  <img src="images/comment.png" alt="">
+                  24
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="feed-cards">
+            <article class="feed-card">
+              <img class="feed-card__image" src="images/feed2.png" alt="">
+              <div class="feed-card__body">
+                <h4 class="feed-card__title">June Community Service Day Announced</h4>
+                <p class="feed-card__text">Join us for our quarterly community service day where we give back to the neighborhoods we serve.</p>
+                <div class="reactions">
+                  <button onclick="toggleLike(this)" class="reaction" type="button">
+                    <img src="images/Like.png" alt="">
+                  <span>0</span>
+                  </button>
+                  <button class="reaction" type="button">
+                    <img src="images/comment.png" alt="">
+                    12
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="feed-card">
+              <img class="feed-card__image" src="images/feed2.png" alt="">
+              <div class="feed-card__body">
+                <h4 class="feed-card__title">June Community Service Day Announced</h4>
+                <p class="feed-card__text">Join us for our quarterly community service day where we give back to the neighborhoods we serve.</p>
+                <div class="reactions">
+                  <button onclick="toggleLike(this)" class="reaction" type="button">
+                    <img src="images/Like.png" alt="">
+                  <span>0</span>
+                  </button>
+                  <button class="reaction" type="button">
+                    <img src="images/comment.png" alt="">
+                    12
+                  </button>
+                </div>
+              </div>
+            </article>
+            <article class="feed-card">
+              <img class="feed-card__image" src="images/feed2.png" alt="">
+              <div class="feed-card__body">
+                <h4 class="feed-card__title">June Community Service Day Announced</h4>
+                <p class="feed-card__text">Join us for our quarterly community service day where we give back to the neighborhoods we serve.</p>
+                <div class="reactions">
+                  <button onclick="toggleLike(this)" class="reaction" type="button">
+                    <img src="images/Like.png" alt="">
+                  <span>0</span>
+                  </button>
+                  <button class="reaction" type="button">
+                    <img src="images/comment.png" alt="">
+                    12
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      
+        <aside class="right-column">
+          <section class="card spotlight">
+            <h2 class="card__title">Spotlight</h2>
+            <div class="spotlight-list">
+              <article class="spotlight-item">
+                <span class="spotlight-item__icon"><img src="images/EoM.png" alt=""></span>
+                <div class="spotlight-item__info">
+                  <span class="spotlight-item__category">Employee of the Month</span>
+                  <strong class="spotlight-item__name">Sarah Mitchell</strong>
+                  <span class="spotlight-item__dept">Sales</span>
+                </div>
+                <img class="spotlight-item__celebrate" src="images/celebrate.png" alt="">
+              </article>
+              <article class="spotlight-item">
+                <span class="spotlight-item__icon"><img src="images/Top.png" alt=""></span>
+                <div class="spotlight-item__info">
+                  <span class="spotlight-item__category">Top Performer</span>
+                  <strong class="spotlight-item__name">James Rodriguez</strong>
+                  <span class="spotlight-item__dept">Construction</span>
+                </div>
+                <img class="spotlight-item__celebrate" src="images/celebrate.png" alt="">
+              </article>
+              <article class="spotlight-item">
+                <span class="spotlight-item__icon"><img src="images/Innovation.png" alt=""></span>
+                <div class="spotlight-item__info">
+                  <span class="spotlight-item__category">Innovation Award</span>
+                  <strong class="spotlight-item__name">Lisa Chen</strong>
+                  <span class="spotlight-item__dept">Product</span>
+                </div>
+                <img class="spotlight-item__celebrate" src="images/celebrate.png" alt="">
+              </article>
+            </div>
+          </section>
+
+          <section class="card jobs">
+            <h2 class="card__title">New Job Postings</h2>
+            <div class="jobs-list">
+              <article class="job-item">
+                <div class="job-item__info">
+                  <h3 class="job-item__title">Senior Sales Manager</h3>
+                  <p class="job-item__location">Operations &nbsp; Cincinnati, OH</p>
+                  <p class="job-item__date">Posted 2 days ago</p>
+                </div>
+                <a href="#" class="job-item__apply">Apply</a>
+              </article>
+              <article class="job-item">
+                <div class="job-item__info">
+                  <h3 class="job-item__title">Senior Sales Manager</h3>
+                  <p class="job-item__location">Operations &nbsp; Cincinnati, OH</p>
+                  <p class="job-item__date">Posted 2 days ago</p>
+                </div>
+                <a href="#" class="job-item__apply">Apply</a>
+              </article>
+              <article class="job-item">
+                <div class="job-item__info">
+                  <h3 class="job-item__title">Senior Sales Manager</h3>
+                  <p class="job-item__location">Operations &nbsp; Cincinnati, OH</p>
+                  <p class="job-item__date">Posted 2 days ago</p>
+                </div>
+                <a href="#" class="job-item__apply">Apply</a>
+              </article>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card people">
+        <h2 class="card__title">People &amp; Milestones</h2>
+        <div class="tabs">
+          <button class="tab tab--active" type="button">New Hires</button>
+          <button class="tab" type="button">Promotions</button>
+          <button class="tab" type="button">Birthdays</button>
+          <button class="tab" type="button">Anniversaries</button>
+        </div>
+        <div class="people-cards">
+          <article class="people-card">
+            <div class="people-card__header">
+              <img class="people-card__photo" src="images/Jane.png" alt="Jane">
+              <div>
+                <h4 class="people-card__name">Jane</h4>
+                <p class="people-card__meta">Operations, Cincinnati, OH</p>
+              </div>
+            </div>
+            <p class="people-card__bio">A graduate of the University of Cincinnati, Brad enjoys coaching youth sports, DIY projects, and working out. He is most excited for the opportunities to grow in his role!</p>
+          </article>
+          <article class="people-card">
+            <div class="people-card__header">
+              <img class="people-card__photo" src="images/ella-bright.png" alt="Ella Bright">
+              <div>
+                <h4 class="people-card__name">Ella Bright</h4>
+                <p class="people-card__meta">Marketing, Cincinnati, OH</p>
+              </div>
+            </div>
+            <p class="people-card__bio">A graduate of the University of Cincinnati, Brad enjoys coaching youth sports, DIY projects, and working out. He is most excited for the opportunities to grow in his role!</p>
+          </article>
+          <article class="people-card">
+            <div class="people-card__header">
+              <img class="people-card__photo" src="images/Jane.png" alt="Jane">
+              <div>
+                <h4 class="people-card__name">Jane</h4>
+                <p class="people-card__meta">Operations, Cincinnati, OH</p>
+              </div>
+            </div>
+            <p class="people-card__bio">A graduate of the University of Cincinnati, Brad enjoys coaching youth sports, DIY projects, and working out. He is most excited for the opportunities to grow in his role!</p>
+          </article>
+          <article class="people-card">
+            <div class="people-card__header">
+              <img class="people-card__photo" src="images/ella-bright.png" alt="Ella Bright">
+              <div>
+                <h4 class="people-card__name">Ella Bright</h4>
+                <p class="people-card__meta">Marketing, Cincinnati, OH</p>
+              </div>
+            </div>
+            <p class="people-card__bio">A graduate of the University of Cincinnati, Brad enjoys coaching youth sports, DIY projects, and working out. He is most excited for the opportunities to grow in his role!</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <img src="images/Fischergroup.png" alt="The Fischer Group">
+      <img src="images/acendion.png" alt="Acendion">
+      <img src="images/fischerhomes.png" alt="Fischer Homes">
+      <img src="images/gran_ communities.png" alt="Grand Communities">
+      <img src="images/homestead.png" alt="Homestead">
+      <img src="images/victorymortgage.png" alt="Victory Mortgage">
+    </footer>
+  </div>
+
+  <div class="blueprint-overlay" id="blueprint-overlay" aria-hidden="true"></div>
+  <aside
+    class="blueprint-panel"
+    id="blueprint-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="blueprint-title"
+    aria-hidden="true"
+  >
+    <header class="blueprint-panel__header">
+      <div class="blueprint-panel__title">
+        <img src="images/chatbot-logo.png" alt="">
+        <h2 id="blueprint-title">Ask Blueprint!</h2>
+      </div>
+      <button class="blueprint-panel__close" type="button" aria-label="Close chat" id="blueprint-close">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="blueprint-panel__chat">
+      <div class="chat-message chat-message--bot">
+        <p class="chat-message__bubble">Hello Josh, I'm Blueprint!, a virtual assistant. I am here to help you with the policy and procedure related questions.</p>
+        <time class="chat-message__time" datetime="PT3M">3 minutes ago</time>
+      </div>
+      <div class="chat-message chat-message--user">
+        <p class="chat-message__bubble">Can you help me to understand company policy of legal compliance ?</p>
+        <time class="chat-message__time" datetime="PT2M">2 minutes ago</time>
+      </div>
+    </div>
+
+    <footer class="blueprint-panel__footer">
+      <div class="blueprint-input">
+        <textarea
+          class="blueprint-input__field"
+          id="blueprint-input"
+          placeholder="Ask a question or describe what you need"
+          maxlength="2000"
+          rows="4"
+        ></textarea>
+        <div class="blueprint-input__meta">
+          <span class="blueprint-input__count" id="blueprint-count">0/2000</span>
+          <button class="blueprint-input__send" type="button" aria-label="Send message">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </aside>
+
+  
+  <script>
+ function toggleLike(button) {
+    const count = button.querySelector("span");
+    const image = button.querySelector("img");
+    let value = parseInt(count.textContent);
+
+    if (button.dataset.liked === "true") {
+        value--;
+        button.dataset.liked = "false";
+        image.src = "images/Like.png";          
+    } else {
+        value++;
+        button.dataset.liked = "true";
+        image.src = "images/Like-red.png";     
+    }
+
+    count.textContent = value;
+}
+
+
+
+(function () {
+  const trigger = document.getElementById("blueprint-trigger");
+  const panel = document.getElementById("blueprint-panel");
+  const overlay = document.getElementById("blueprint-overlay");
+  const closeBtn = document.getElementById("blueprint-close");
+  const input = document.getElementById("blueprint-input");
+  const count = document.getElementById("blueprint-count");
+
+  function openPanel() {
+    panel.classList.add("blueprint-panel--open");
+    overlay.classList.add("blueprint-overlay--visible");
+    panel.setAttribute("aria-hidden", "false");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.classList.add("blueprint-open");
+    input.focus();
+  }
+
+  function closePanel() {
+    panel.classList.remove("blueprint-panel--open");
+    overlay.classList.remove("blueprint-overlay--visible");
+    panel.setAttribute("aria-hidden", "true");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("blueprint-open");
+    trigger.focus();
+  }
+
+  trigger.addEventListener("click", openPanel);
+  closeBtn.addEventListener("click", closePanel);
+  overlay.addEventListener("click", closePanel);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("blueprint-panel--open")) {
+      closePanel();
+    }
+  });
+
+  input.addEventListener("input", function () {
+    count.textContent = input.value.length + "/2000";
+  });
+})();
+
+
+</script>
+</body>
+</html>
+

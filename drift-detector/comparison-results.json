@@ -1,0 +1,147 @@
+{
+  "summary": {
+    "matchPercentage": 82,
+    "componentsCompared": 43,
+    "mismatches": 15,
+    "high": 3,
+    "medium": 6,
+    "low": 6
+  },
+  "findings": [
+    {
+      "component": "Header Logo",
+      "property": "Component type / size",
+      "figmaValue": "Single logo image asset, 184x32px",
+      "liveValue": "Two stacked text spans (\"FISCHER\" red / \"CONNECT\" white), STIX Two Text 20px/600, 98x48px (topbar__brand)",
+      "difference": "Live implementation uses a text-based brand lockup instead of the designed logo image; bounding box is smaller and taller (98x48 vs 184x32) than the Figma asset.",
+      "severity": "HIGH",
+      "recommendation": "Replace the text-based brand lockup with the exported logo image asset from Figma, matching the 184x32px dimensions."
+    },
+    {
+      "component": "Side Navigation",
+      "property": "Height / vertical extent",
+      "figmaValue": "108x1662px (spans full page height from y=60 to y=1722, down to the footer)",
+      "liveValue": "108x840px (sidebar stops well short of page bottom)",
+      "difference": "Live sidebar is 822px shorter than designed and does not extend the white nav rail down to the footer, leaving the lower page background exposed beside the content.",
+      "severity": "HIGH",
+      "recommendation": "Extend the sidebar container (e.g. min-height: 100% or sticky full-height layout) so the white nav rail runs the full length of the main content area, matching Figma."
+    },
+    {
+      "component": "Partner Logo Bar (Footer)",
+      "property": "Width / position",
+      "figmaValue": "Full-bleed bar, x=0, width=1440px, height=200px (spans entire viewport including under the sidebar)",
+      "liveValue": "Constrained bar, x=108, width=1332px, height=128px (sits only within the main content column, not under the sidebar)",
+      "difference": "Footer dark background does not span the full page width as designed; it is offset by the sidebar width and is 72px shorter.",
+      "severity": "HIGH",
+      "recommendation": "Make the footer a full-bleed section outside the sidebar/content grid so its dark background spans the full 1440px width, and increase height to 200px per Figma."
+    },
+    {
+      "component": "Header Icon Group (AI / Mail)",
+      "property": "Gap",
+      "figmaValue": "36px",
+      "liveValue": "24px",
+      "difference": "Action icons (alert, AI, mail, profile) sit 12px closer together than specified, shifting their positions left of the Figma layout.",
+      "severity": "MEDIUM",
+      "recommendation": "Update the topbar__actions gap from 24px to 36px."
+    },
+    {
+      "component": "KPI Stat Card (Sales/Revenue/Margin)",
+      "property": "Height",
+      "figmaValue": "72px",
+      "liveValue": "110px",
+      "difference": "Live stat cards are ~53% taller than the compact 72px card specified in Figma.",
+      "severity": "MEDIUM",
+      "recommendation": "Reduce stat-card height/internal padding to match the 72px compact card spec, or confirm the taller layout is an intentional redesign."
+    },
+    {
+      "component": "Fischer Feed Panel",
+      "property": "Width",
+      "figmaValue": "766px",
+      "liveValue": "882px",
+      "difference": "Live feed panel is 116px (~15%) wider than designed, which cascades into wider tab rows and cards inside it.",
+      "severity": "MEDIUM",
+      "recommendation": "Constrain the feed panel width to 766px by adjusting the content-grid column ratio between the feed and right column."
+    },
+    {
+      "component": "Featured Post Card / Feed Post Card",
+      "property": "Reaction like-count (text/data)",
+      "figmaValue": "\"127\" (featured post), \"64\" (feed post cards)",
+      "liveValue": "\"0\" for all like counts (comment counts correctly show 24 and 12)",
+      "difference": "Like reaction counts render as 0 across the feed instead of the seeded design values, while comment counts match correctly.",
+      "severity": "MEDIUM",
+      "recommendation": "Verify the like-count data binding — it appears to default to 0 instead of pulling the mock/seeded reaction values used for comment counts."
+    },
+    {
+      "component": "Milestone Profile Card",
+      "property": "Component count",
+      "figmaValue": "5 profile cards in the People & Milestones row",
+      "liveValue": "4 people-card elements rendered",
+      "difference": "One profile card present in the Figma design is missing from the live implementation.",
+      "severity": "MEDIUM",
+      "recommendation": "Add the missing 5th profile card, or confirm the reduction to 4 entries is an intentional content change."
+    },
+    {
+      "component": "Quick Links Edit Icon",
+      "property": "Component presence",
+      "figmaValue": "bx:edit-alt icon button present near the quick-links row",
+      "liveValue": "No corresponding element found in the live UI",
+      "difference": "The edit/manage-shortcuts icon control shown in Figma has no counterpart in the live implementation.",
+      "severity": "MEDIUM",
+      "recommendation": "Add the edit/manage shortcuts icon control near the quick-links row, or confirm it was intentionally omitted."
+    },
+    {
+      "component": "KPI Stat Card (Sales/Revenue/Margin)",
+      "property": "Width",
+      "figmaValue": "383-387px",
+      "liveValue": "400px (fixed for all three cards)",
+      "difference": "Live cards are a fixed 400px wide, roughly 13-17px wider than the Figma spec per card.",
+      "severity": "LOW",
+      "recommendation": "Adjust stat-card width to ~383-387px to match spec, or confirm the fixed 400px width is intentional."
+    },
+    {
+      "component": "Spotlight List Item",
+      "property": "Component count",
+      "figmaValue": "4 item containers (includes a duplicated \"Innovation Award / Lisa Chen / Product\" entry)",
+      "liveValue": "3 unique spotlight items rendered",
+      "difference": "Figma's 4th spotlight item duplicates the 3rd; live renders only the 3 unique items.",
+      "severity": "LOW",
+      "recommendation": "Confirm whether the duplicate 4th entry in Figma was a design error; if so, live's 3 unique items are already correct and no change is needed."
+    },
+    {
+      "component": "App Shortcuts Row",
+      "property": "Width / Height",
+      "figmaValue": "996x118px",
+      "liveValue": "1053x133px (quick-links)",
+      "difference": "Live quick-links row is 57px wider and 15px taller than the Figma spec.",
+      "severity": "LOW",
+      "recommendation": "Tighten the quick-links row width/height and item spacing to match the Figma spec."
+    },
+    {
+      "component": "Job Posting Row",
+      "property": "Height",
+      "figmaValue": "80px",
+      "liveValue": "86px",
+      "difference": "Live job-item cards are 6px taller than designed.",
+      "severity": "LOW",
+      "recommendation": "Adjust job-item vertical padding slightly to match the 80px height."
+    },
+    {
+      "component": "Search / Assistant Bar",
+      "property": "Height",
+      "figmaValue": "48px",
+      "liveValue": "54px",
+      "difference": "Live search bar is 6px taller than designed.",
+      "severity": "LOW",
+      "recommendation": "Reduce search-bar height by 6px (or internal padding) to match the 48px spec."
+    },
+    {
+      "component": "Milestone Profile Card",
+      "property": "Height",
+      "figmaValue": "237px",
+      "liveValue": "220px",
+      "difference": "Live people-card is 17px shorter than designed.",
+      "severity": "LOW",
+      "recommendation": "Increase people-card height slightly (padding/gap) to match the 237px spec."
+    }
+  ]
+}
